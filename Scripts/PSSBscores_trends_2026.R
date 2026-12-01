@@ -235,7 +235,8 @@ plot_plecop_score_trends_50 <-ggplot(bibi_no_late_starts)+
   geom_smooth(data=bibi_no_late_starts, mapping=aes(x=as.numeric(paste0(year)), y=plecoptera_richness_score), method="lm",se=F)+
   labs(y="Plecoptera richness score", x="Year")+ 
   theme_classic()+
-  theme(text = element_text(size = 50))
+  theme(text = element_text(size = 50),
+        plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt"))
 plot_plecop_score_trends_50
 ggsave(paste0(output_folder,"/all_sites_plecop_score_trend_box.png"), plot = plot_plecop_score_trends_50, width = 20, height = 15, units="in")
 
@@ -246,7 +247,8 @@ plot_plecop_score_trends_50 <-ggplot(bibi_no_late_starts)+
   labs(y="Plecoptera richness score", x="Year")+ 
   #scale_y_continuous(breaks = c(0, 2, 4, 6, 8, 10, 12, 14))
   theme_classic()+
-  theme(text = element_text(size = 50))
+  theme(text = element_text(size = 50),
+        plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt"))
 plot_plecop_score_trends_50
 ggsave(paste0(output_folder,"/all_sites_plecop_score_trend_violin.png"), plot = plot_plecop_score_trends_50, width = 20, height = 15, units="in")
 
@@ -257,7 +259,8 @@ plot_plecop_rich_trends_50 <-ggplot(bibi_no_late_starts)+
   labs(y="Plecoptera richness", x="Year")+ 
   #scale_y_continuous(breaks = c(0, 2, 4, 6, 8, 10, 12, 14))
   theme_classic()+
-  theme(text = element_text(size = 50))
+  theme(text = element_text(size = 50),
+        plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt"))
 plot_plecop_rich_trends_50
 ggsave(paste0(output_folder,"/all_sites_plecop_richness_trend_violin.png"), plot = plot_plecop_rich_trends_50, width = 20, height = 15, units="in")
 
@@ -272,7 +275,8 @@ plot_mayfly_score_trends_50 <-ggplot(bibi_no_late_starts)+
   geom_smooth(data=bibi_no_late_starts, mapping=aes(x=as.numeric(paste0(year)), y=ephemeroptera_richness_score), method="lm",se=F)+
   labs(y="Ephemeroptera richness score", x="Year")+ 
   theme_classic()+
-  theme(text = element_text(size = 50))
+  theme(text = element_text(size = 50),
+        plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt"))
 plot_mayfly_score_trends_50
 ggsave(paste0(output_folder,"/all_sites_ephemeroptera_score_trend.png"), plot = plot_mayfly_score_trends_50, width = 20, height = 15, units="in")
 
@@ -282,7 +286,8 @@ plot_ephem_score_trends_50 <-ggplot(bibi_no_late_starts)+
   geom_smooth(data=bibi_no_late_starts, mapping=aes(x=as.numeric(paste0(year)), y=ephemeroptera_richness_score), method="lm",se=T)+
   labs(y="Ephemeroptera richness score", x="Year")+ 
   theme_classic()+
-  theme(text = element_text(size = 50))
+  theme(text = element_text(size = 50),
+        plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt"))
 plot_ephem_score_trends_50
 ggsave(paste0(output_folder,"/all_sites_ephemeroptera_score_trend_violin.png"), plot = plot_ephem_score_trends_50, width = 20, height = 15, units="in")
 
@@ -292,7 +297,8 @@ plot_ephem_rich_trends_50 <-ggplot(bibi_no_late_starts)+
   geom_smooth(data=bibi_no_late_starts, mapping=aes(x=as.numeric(paste0(year)), y=ephemeroptera_richness_quantity), method="lm",se=T)+
   labs(y="Ephemeroptera richness", x="Year")+ 
   theme_classic()+
-  theme(text = element_text(size = 50))
+  theme(text = element_text(size = 50),
+        plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt"))
 plot_ephem_rich_trends_50
 ggsave(paste0(output_folder,"/all_sites_ephemeroptera_richness_trend_violin.png"), plot = plot_ephem_rich_trends_50, width = 20, height = 15, units="in")
 
@@ -313,10 +319,23 @@ plot_overall_50 <-ggplot(bibi_no_late_starts)+
   labs(y="BIBI Score", x="Year")+ 
   theme_classic()+
   scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100))+
-  theme(text = element_text(size = 50))
+  theme(text = element_text(size = 50),
+        plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt"))
 plot_overall_50
 ggsave(paste0(output_folder,"/all_sites_overall_trend_violin.png"), plot = plot_overall_50, width = 20, height = 15, units="in")
 
+# overall scores, violin plots with fair score category color
+plot_overall_50_fair <-ggplot(bibi_no_late_starts)+
+  geom_rect(xmin=2001, xmax=2026, ymin=40, ymax=60, fill="lightgoldenrod", color="black")+
+  geom_violin(aes(y=overall_score, x=as.numeric(paste0(year)), group=as.factor(year)), fill="black", alpha = 0.8)+
+  geom_smooth(data=bibi_no_late_starts, mapping=aes(x=as.numeric(paste0(year)), y=overall_score), method="lm",se=T)+
+  labs(y="BIBI Score", x="Year")+ 
+  theme_classic()+
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100))+
+  theme(text = element_text(size = 50),
+        plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt"))
+plot_overall_50_fair
+ggsave(paste0(output_folder,"/all_sites_overall_trend_violin_fair_category_highlighted.png"), plot = plot_overall_50_fair, width = 20, height = 15, units="in")
 
 ####
 scal<-"site_code" # "Site.Code" or "Subbasin"
@@ -546,6 +565,173 @@ plot_09DUW0091<- ggplot(site09DUW0091, aes(x=year_num, y=overall_score))+
   )
 plot_09DUW0091
 ggsave(paste0(output_folder,"/09DUW0091_trend.png"), plot = plot_09DUW0091, width = 6, height = 4, units = "in", dpi = 300)
+
+#for graphs of Deep Creek sites - declining sites
+site09DEE2163 <- bibi_small |> 
+  filter(site_code == "09DEE2163")
+
+plot_09DEE2163<- ggplot(site09DEE2163, aes(x=year_num, y=overall_score))+  
+  geom_rect(xmin=2001, xmax=2027, ymin=0, ymax=20, fill="firebrick1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=20, ymax=40, fill="tan1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=40, ymax=60, fill="lightgoldenrod", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=60, ymax=80, fill="lightgreen", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=80, ymax=100, fill="steelblue1", color="black")+
+  geom_point(aes(shape = MKtrend_overall_score, fill = MKtrend_overall_score), size  = 5) +
+  scale_shape_manual(values=c(21,24,25), breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  scale_fill_manual(values=c("white", "gray", "black"),breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  geom_smooth(method="lm", formula = y ~ x, se=F, color = "black" )+ 
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100))+
+  labs(
+    x ="Year",
+    y = "BIBI Score") +
+  theme_bw()+
+  theme(
+    text=element_text(size=25), 
+    legend.position = "none",
+    plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt")
+  )
+plot_09DEE2163
+ggsave(paste0(output_folder,"/09DEE2163_trend.png"), plot = plot_09DEE2163, width = 6, height = 4, units = "in", dpi = 300)
+
+#for second (upstream) Deep Creek site that is declining
+site09DEE2211 <- bibi_small |> 
+  filter(site_code == "09DEE2211")
+
+plot_09DEE2211<- ggplot(site09DEE2211, aes(x=year_num, y=overall_score))+  
+  geom_rect(xmin=2001, xmax=2027, ymin=0, ymax=20, fill="firebrick1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=20, ymax=40, fill="tan1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=40, ymax=60, fill="lightgoldenrod", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=60, ymax=80, fill="lightgreen", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=80, ymax=100, fill="steelblue1", color="black")+
+  geom_point(aes(shape = MKtrend_overall_score, fill = MKtrend_overall_score), size  = 5) +
+  scale_shape_manual(values=c(21,24,25), breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  scale_fill_manual(values=c("white", "gray", "black"),breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  geom_smooth(method="lm", formula = y ~ x, se=F, color = "black" )+ 
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100))+
+  labs(
+    x ="Year",
+    y = "BIBI Score") +
+  theme_bw()+
+  theme(
+    text=element_text(size=25), 
+    legend.position = "none",
+    plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt")
+  )
+plot_09DEE2211
+ggsave(paste0(output_folder,"/09DEE2211_trend.png"), plot = plot_09DEE2211, width = 6, height = 4, units = "in", dpi = 300)
+
+
+#for other DEE site that is in next door basin to 09DEE2211 and 09DEE2163
+site09DEE2294 <- bibi_small |> 
+  filter(site_code == "09DEE2294")
+
+plot_09DEE2294<- ggplot(site09DEE2294, aes(x=year_num, y=overall_score))+  
+  geom_rect(xmin=2001, xmax=2027, ymin=0, ymax=20, fill="firebrick1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=20, ymax=40, fill="tan1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=40, ymax=60, fill="lightgoldenrod", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=60, ymax=80, fill="lightgreen", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=80, ymax=100, fill="steelblue1", color="black")+
+  geom_point(aes(shape = MKtrend_overall_score, fill = MKtrend_overall_score), size  = 5) +
+  scale_shape_manual(values=c(21,24,25), breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  scale_fill_manual(values=c("white", "gray", "black"),breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  geom_smooth(method="lm", formula = y ~ x, se=F, color = "black" )+ 
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100))+
+  labs(
+    x ="Year",
+    y = "BIBI Score") +
+  theme_bw()+
+  theme(
+    text=element_text(size=25), 
+    legend.position = "none",
+    plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt")
+  )
+plot_09DEE2294
+ggsave(paste0(output_folder,"/09DEE2294_trend.png"), plot = plot_09DEE2294, width = 6, height = 4, units = "in", dpi = 300)
+
+####
+
+#for other sites that are improving
+site08WES0905 <- bibi_small |> 
+  filter(site_code == "08WES0905")
+
+plot_08WES0905<- ggplot(site08WES0905, aes(x=year_num, y=overall_score))+  
+  geom_rect(xmin=2001, xmax=2027, ymin=0, ymax=20, fill="firebrick1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=20, ymax=40, fill="tan1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=40, ymax=60, fill="lightgoldenrod", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=60, ymax=80, fill="lightgreen", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=80, ymax=100, fill="steelblue1", color="black")+
+  geom_point(aes(shape = MKtrend_overall_score, fill = MKtrend_overall_score), size  = 5) +
+  scale_shape_manual(values=c(21,24,25), breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  scale_fill_manual(values=c("white", "gray", "black"),breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  geom_smooth(method="lm", formula = y ~ x, se=F, color = "black" )+ 
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100))+
+  labs(
+    x ="Year",
+    y = "BIBI Score") +
+  theme_bw()+
+  theme(
+    text=element_text(size=25), 
+    legend.position = "none",
+    plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt")
+  )
+plot_08WES0905
+ggsave(paste0(output_folder,"/08WES0905_trend.png"), plot = plot_08WES0905, width = 6, height = 4, units = "in", dpi = 300)
+
+# plot for (increasing) Idylowwod Creek
+site08LAK3121 <- bibi_small |> 
+  filter(site_code == "08LAK3121")
+
+plot_08LAK3121<- ggplot(site08LAK3121, aes(x=year_num, y=overall_score))+  
+  geom_rect(xmin=2001, xmax=2027, ymin=0, ymax=20, fill="firebrick1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=20, ymax=40, fill="tan1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=40, ymax=60, fill="lightgoldenrod", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=60, ymax=80, fill="lightgreen", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=80, ymax=100, fill="steelblue1", color="black")+
+  geom_point(aes(shape = MKtrend_overall_score, fill = MKtrend_overall_score), size  = 5) +
+  scale_shape_manual(values=c(21,24,25), breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  scale_fill_manual(values=c("white", "gray", "black"),breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  geom_smooth(method="lm", formula = y ~ x, se=F, color = "black" )+ 
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100))+
+  labs(
+    x ="Year",
+    y = "BIBI Score") +
+  theme_bw()+
+  theme(
+    text=element_text(size=25), 
+    legend.position = "none",
+    plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt")
+  )
+plot_08LAK3121
+ggsave(paste0(output_folder,"/08LAK3121_trend.png"), plot = plot_08LAK3121, width = 6, height = 4, units = "in", dpi = 300)
+
+#for Mapes Creek (KC site 08WES1037)
+site08WES1037 <- bibi_small |> 
+  filter(site_code == "08WES1037")
+
+plot_08WES1037<- ggplot(site08WES1037, aes(x=year_num, y=overall_score))+  
+  geom_rect(xmin=2001, xmax=2027, ymin=0, ymax=20, fill="firebrick1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=20, ymax=40, fill="tan1", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=40, ymax=60, fill="lightgoldenrod", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=60, ymax=80, fill="lightgreen", color="black")+
+  geom_rect(xmin=2001, xmax=2027, ymin=80, ymax=100, fill="steelblue1", color="black")+
+  geom_point(aes(shape = MKtrend_overall_score, fill = MKtrend_overall_score), size  = 5) +
+  scale_shape_manual(values=c(21,24,25), breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  scale_fill_manual(values=c("white", "gray", "black"),breaks=c("none","positive", "negative"), labels=c("non-significant", "increasing", "decreasing"))+
+  geom_smooth(method="lm", formula = y ~ x, se=F, color = "black" )+ 
+  scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100))+
+  labs(
+    x ="Year",
+    y = "BIBI Score") +
+  theme_bw()+
+  theme(
+    text=element_text(size=25), 
+    legend.position = "none",
+    plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt")
+  )
+plot_08WES1037
+ggsave(paste0(output_folder,"/08WES1037_trend.png"), plot = plot_08WES1037, width = 6, height = 4, units = "in", dpi = 300)
+
+
 
 #for graph of Cedar trib - improving site
 site08CED2898 <- bibi_small |> 
