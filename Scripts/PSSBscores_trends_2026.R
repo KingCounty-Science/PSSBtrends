@@ -315,9 +315,10 @@ ggsave(paste0(output_folder,"/all_sites_ept_richness_trend.png"), plot = plot_ep
 # overall scores, violin plots without score category colors
 plot_overall_50 <-ggplot(bibi_no_late_starts)+
   geom_violin(aes(y=overall_score, x=as.numeric(paste0(year)), group=as.factor(year)), fill="black", alpha = 0.8)+
-  geom_smooth(data=bibi_no_late_starts, mapping=aes(x=as.numeric(paste0(year)), y=overall_score), method="lm",se=T)+
-  labs(y="BIBI Score", x="Year")+ 
+  geom_smooth(data=bibi_no_late_starts, mapping=aes(x=as.numeric(paste0(year)), y=overall_score), method="lm",size = 2.5, se=T)+
+  labs(y="B-IBI Score", x="Year")+ 
   theme_classic()+
+  scale_x_continuous(breaks = c(2005, 2010, 2015, 2020, 2025))+
   scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100))+
   theme(text = element_text(size = 50),
         plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt"))
@@ -326,11 +327,12 @@ ggsave(paste0(output_folder,"/all_sites_overall_trend_violin.png"), plot = plot_
 
 # overall scores, violin plots with fair score category color
 plot_overall_50_fair <-ggplot(bibi_no_late_starts)+
-  geom_rect(xmin=2001, xmax=2026, ymin=40, ymax=60, fill="lightgoldenrod", color="black")+
+  geom_rect(xmin=2001, xmax=2026, ymin=40, ymax=60, fill="lightgoldenrod", color="black", alpha = 0.9)+
   geom_violin(aes(y=overall_score, x=as.numeric(paste0(year)), group=as.factor(year)), fill="black", alpha = 0.8)+
-  geom_smooth(data=bibi_no_late_starts, mapping=aes(x=as.numeric(paste0(year)), y=overall_score), method="lm",se=T)+
-  labs(y="BIBI Score", x="Year")+ 
+  geom_smooth(data=bibi_no_late_starts, mapping=aes(x=as.numeric(paste0(year)), y=overall_score), method="lm", size = 2.5, se=T)+
+  labs(y="B-IBI Score", x="Year")+ 
   theme_classic()+
+  scale_x_continuous(breaks = c(2005, 2010, 2015, 2020, 2025))+
   scale_y_continuous(breaks = c(0, 20, 40, 60, 80, 100))+
   theme(text = element_text(size = 50),
         plot.margin = margin(t=20, r=20, b=20, l=20, unit = "pt"))
